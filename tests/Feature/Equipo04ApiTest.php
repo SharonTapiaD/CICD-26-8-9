@@ -364,11 +364,13 @@ class Equipo04ApiTest extends TestCase
     }
 
     public function test_abuso_metodo_no_permitido_no_expone_informacion(): void
-    {
-        $respuesta = $this->getJson(self::ENDPOINT);
+{
+    config(['app.debug' => false]);
 
-        $respuesta->assertStatus(405);
+    $respuesta = $this->getJson(self::ENDPOINT);
 
-        $this->assertSinDatosInternos((string) $respuesta->getContent());
-    }
+    $respuesta->assertStatus(405);
+
+    $this->assertSinDatosInternos((string) $respuesta->getContent());
+}
 }
