@@ -34,7 +34,7 @@ class ServicioPrecio
 
         $noches = $fechaEntrada->diff($fechaSalida)->days;
 
-        if ($noches === false || $noches < 1 || $noches > 30) {
+        if ($noches < 1 || $noches > 30) {
             throw new InvalidArgumentException('La estancia debe ser de entre 1 y 30 noches.');
         }
 
