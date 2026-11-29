@@ -19,7 +19,7 @@ class OperationsController extends Controller
             'length' => ['sometimes', 'integer', 'min:12', 'max:128'],
         ]);
 
-        $length = $validated['length'] ?? 20;
+        $length = $request->integer('length', 20);
 
         $password = Str::password(
             length: $length,
